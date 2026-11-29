@@ -49,6 +49,16 @@ unprotected one. This adoption does not change settings. Configure an active
 `v*` tag ruleset restricting creation, updates and deletion to the owner;
 never move or delete a release tag even when the owner can do so.
 
+## Release order for 0.2.0 (owner, 2026-11-29)
+
+Publish and verify **irig106-types 0.2.0 first**, then **irig106-core 0.3**,
+then **irig106-tmats 0.1** through their separately reviewed release workflows.
+This candidate PR does not authorize a tag or publication. Types is one root
+library; do not add sibling crates to its release set. The candidate CHANGELOG
+date is 2026-11-29; correct it and the exact committed notes before merge if
+the intended tag day changes. Private publisher/environment setup still needs
+the owner's explicit pre-tag verification above.
+
 ## Release preparation
 
 1. Open a release-prep PR from main for an **unpublished** version. Update

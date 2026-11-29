@@ -9,9 +9,9 @@
 Zero-cost abstractions and foundational types for IRIG 106 telemetry.
 
 `irig106-types` is intended as the shared vocabulary of the TelemetryWorks
-IRIG 106 crate ecosystem. Current consumers are `irig106-core` (published
-0.1.0; re-exports `Rtc` and returns it from `Header::rtc()`) and
-`irig106-time` (unreleased, repository dependency). As of 2026-11-23,
+IRIG 106 crate ecosystem. Consumers include the published `irig106-core`
+(re-exports `Rtc` and returns it from `Header::rtc()`) and the rebuilt
+`irig106-time` through its repository dependency. As of 2026-11-23,
 `irig106-core` is the only reverse dependency on crates.io. `irig106-tmats`
 is a planned consumer of PacketFacts; decode and cli describe intended roles.
 
@@ -82,8 +82,10 @@ x86_64/aarch64 tests and a wasm32 compile-time layout test; no stable ABI is pro
 Core production/orchestrator/TMATS integrations remain planned. See the
 [contract and constructor evolution](https://github.com/TelemetryWorks/irig106-types/blob/main/docs/PACKET-FACTS.md)
 and [verification/adoption record](https://github.com/TelemetryWorks/irig106-types/blob/main/docs/PACKET-FACTS-VERIFICATION.md).
-PacketFacts is additive work for the owner-timed 0.2.0 release; the published
-0.1.0 does not contain it.
+PacketFacts is added in 0.2.0; published 0.1.0 does not contain it. Existing
+0.1.0 APIs and feature choices remain compatible. See the
+[migration notes](https://github.com/TelemetryWorks/irig106-types/blob/v0.2.0/docs/MIGRATING-0.2.md).
+The owner coordinates publication in the order types 0.2 → core 0.3 → tmats 0.1.
 
 ## Signed quantities and checked conversions
 
@@ -179,7 +181,7 @@ that header field was called Header Version in 106-04 §10.6.1.1.5.
 See [standard evidence, API changes, and adoption steps](https://github.com/TelemetryWorks/irig106-types/blob/main/docs/STANDARD-VALUES-REVIEW.md).
 
 **0.1.0 is the first real release**; 0.0.1 was a name placeholder.
-Future releases use the organization-standard gate/build/attest/publish/release/verify
+The 0.2 release uses the organization-standard gate/build/attest/publish/release/verify
 pipeline, with read-only PR dry runs and pre-approval provenance. Releases are
 published only through GitHub Actions and crates.io Trusted Publishing (OIDC),
 with owner approval through the `crates-io` environment. The publishing workflow is

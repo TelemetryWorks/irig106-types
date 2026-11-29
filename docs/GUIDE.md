@@ -15,9 +15,9 @@ field. Their limited checks do not make a packet conforming.
 
 | Crate | Responsibility | Relationship to types |
 |---|---|---|
-| `irig106-core` | Packet framing/parsing; produces header facts | Current: published 0.1.0; re-exports `Rtc` and returns it from `Header::rtc()` |
+| `irig106-core` | Packet framing/parsing; produces header facts | Current: published crate; re-exports `Rtc` and returns it from `Header::rtc()` |
 | `irig106-tmats` | Setup assembly; consumes facts supplied by an orchestrator | Planned: PacketFacts consumer without depending on core |
-| `irig106-time` | Time interpretation, session/wrap policy, correlation | Current: unreleased repository dependency; counters, time words, enums and quantities |
+| `irig106-time` | Time interpretation, session/wrap policy, correlation | Current: rebuilt repository consumer; counters, time words, enums and quantities |
 | `irig106-decode` | Payload decoding | Intended consumer of common units/codes as needed |
 | `irig106-cli` | Composition, I/O and presentation | Intended: orchestrates producers and consumers |
 
