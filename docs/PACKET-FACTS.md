@@ -2,8 +2,9 @@
 
 Status: **design approved in PR #25; shared types implemented, integrations planned**.
 Owner boundary decision: [ADR-0001](adr/0001-shared-packet-header-facts.md),
-2026-11-23. This adds shared vocabulary; the next release is **0.2.0**, when
-the owner decides. Cargo stays at 0.1.0 in this implementation PR; no release is made.
+2026-11-23. The shared vocabulary is added in **0.2.0**. Publication remains
+an owner decision, in the order types 0.2 → core 0.3 → tmats 0.1. The release
+candidate does not authorize a tag or publication; see [migration](MIGRATING-0.2.md).
 
 ## 1. Boundary and flow
 

@@ -2,8 +2,8 @@
 //!
 //! Foundational, dependency-free types intended as the shared vocabulary of
 //! the TelemetryWorks IRIG 106 crate ecosystem. Current consumers are
-//! `irig106-core` (published 0.1.0) and `irig106-time` (unreleased,
-//! repository dependency).
+//! the published `irig106-core` and the rebuilt `irig106-time` through its
+//! repository dependency.
 //!
 //! This crate holds only the *vocabulary* of IRIG 106: counters, wire-level
 //! time representations, header facts, time-related enumerations, and unit/epoch newtypes.
@@ -21,9 +21,9 @@
 //!
 //! | Crate | Consumer status and role | Shared vocabulary |
 //! |---|---|---|
-//! | `irig106-core` | Current: published 0.1.0; packet framing/parsing | Re-exports [`Rtc`] and returns it from `Header::rtc()` |
+//! | `irig106-core` | Current: published crate; packet framing/parsing | Re-exports [`Rtc`] and returns it from `Header::rtc()` |
 //! | `irig106-tmats` | Planned: consumes PacketFacts passed by an orchestrator; assembles setup records | Version codes and shared header values |
-//! | `irig106-time` | Current: unreleased repository dependency; time interpretation/correlation | Counters, time words, CSDW enums, signed quantities |
+//! | `irig106-time` | Current: rebuilt repository consumer; time interpretation/correlation | Counters, time words, CSDW enums, signed quantities |
 //! | `irig106-decode` | Intended: payload decoding | Counters, units, field codes as needed |
 //! | `irig106-cli` | Intended: orchestration and presentation | Values passed between libraries |
 //!

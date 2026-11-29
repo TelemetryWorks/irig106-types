@@ -7,19 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [0.2.0] - 2026-11-29
+
 ### Added
 
-- `packet_facts::{PacketFacts, KnownDataType}`, also re-exported at the crate root: non-exhaustive Copy header-only observations, all nine raw fields supplied through frozen `new_v1`, limited 0x01/0x11/0x12 named view, mechanical flags/checksum-width views, optional serde and separate borrowed DATA. No parsing, heap storage or validation/semantic policy. Target-size tests enforce <=32 bytes on x86_64/aarch64/wasm32. Core/TMATS integration and owner-timed 0.2.0 remain separate; no version bump.
-- PacketFacts ownership ADR, approved requirements, constructor-evolution plan, source pins and tests-first verification/adoption record.
-
-- Complete existing-API documentation and `docs/GUIDE.md`: crate boundaries, consumer roles, units/ranges, standard citations, edition and raw-value caveats. Explicit CI broken-link checks and compiled guide examples preserve documentation coverage without changing API behavior.
-
-- Weekly OpenSSF Scorecard publishing and SARIF, workflow security checks with zizmor, and repository/package badges.
-- Organization-standard Trusted publishing gate/build/attest/publish/GitHub release/verification pipeline: read-only PR/manual publish-path checks, pinned known-good registry fixture, frozen artifacts, pre-approval provenance for crate and SBOM, and non-compiling publication. Only publish uses the approval environment; permanent GitHub Release assets are never replaced. The dated CHANGELOG and committed release-notes gate applies to the next authorized release; 0.1.0 is not re-released or retroactively attested.
+- `packet_facts::{PacketFacts, KnownDataType}`, also re-exported at the crate root: non-exhaustive Copy header observations with no payload ownership, allocation, parsing or validation policy. The frozen `PacketFacts::new_v1` requires all nine observations explicitly; DATA is passed separately as a borrowed slice.
+- Raw routing codes and limited names for setup Format 1 (0x01) and time Formats 1/2 (0x11/0x12), plus mechanical packet-flag and checksum-width views. Unnamed codes and contradictory observations remain intact; no recording edition, trust or TMATS/time meaning is inferred.
+- Target-size tests enforce `size_of::<PacketFacts>() <= 32` natively on x86_64/aarch64 and at compile time on wasm32. Optional serde covers the new values without adding validation; all nine current facts remain required. Future optional fields must default to absence, and unknown fields remain ignored in self-describing named-field formats.
+- Complete public API contracts, standard citations, compiled guide examples, consumer map, constructor/size/serde evolution contract, and [0.2 migration notes](https://github.com/TelemetryWorks/irig106-types/blob/v0.2.0/docs/MIGRATING-0.2.md).
+- Organization-standard Trusted Publishing qualification and PR dry runs, pre-approval provenance, CycloneDX SBOM, checksums, and permanent GitHub Release evidence. The next-release gate requires matching committed notes and a dated CHANGELOG; historical 0.1.0 is neither re-released nor retroactively attested.
 
 ### Changed
 
-- Standardized the publishing workflow filename to `.github/workflows/trusted-publishing.yml`; the owner must update and verify the crates.io Trusted Publisher before the next tag. Trusted-publishing-only mode safely blocks a filename mismatch.
+- Public 0.1.0 APIs and existing values remain unchanged. Edition 2024, MSRV 1.85, `no_std` without `alloc`, default `std`, optional `serde`, and no required dependencies are retained.
+- Publish through `.github/workflows/trusted-publishing.yml` only, with owner approval in `crates-io`. The owner must verify the crates.io publisher registration before tagging. Never use a stored registry token or publish locally.
+- Weekly OpenSSF Scorecard 2.6.0, workflow security linting, documentation enforcement and repository/package badges support release qualification. These controls do not claim a measured SLSA level or end-to-end allocation/throughput result.
+- Owner release order is types 0.2 → core 0.3 → tmats 0.1. Types supplies the shared vocabulary; this crate does not implement the consumers' adapters, TMATS assembly or clock policy.
 
 ## [0.1.0] - 2026-11-15
 
@@ -58,4 +61,5 @@ never a stored registry token or local publication.
 - Changed since pre-release Git revision `48f1834` (used by `irig106-time`): `NanosDuration::from_secs`, `from_millis`, and `from_micros` return `Option<NanosDuration>`, rejecting scaling overflow with `None` rather than clamping. `new`/`get` and the explicitly truncating `as_rtc_ticks` are unchanged. Git consumers must handle `None`; `irig106-time` can replace its local signed wrappers with the shared definitions.
 - Edition 2024 and MSRV 1.85, the same across the IRIG 106 ecosystem (owner, 2026-09-27); CI checks 1.85. Formatting follows the 2024 style edition.
 
+[0.2.0]: https://github.com/TelemetryWorks/irig106-types/releases/tag/v0.2.0
 [0.1.0]: https://github.com/TelemetryWorks/irig106-types/releases/tag/v0.1.0

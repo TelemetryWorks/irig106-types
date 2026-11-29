@@ -2,8 +2,10 @@
 
 Base: clean `origin/main` merge `701e9f7` (approved design PR #25).
 Origin: `https://github.com/TelemetryWorks/irig106-types.git`.
-Version remains 0.1.0; no tag, release, publication or sibling code change.
-The owner decides the next release, 0.2.0. Published 0.1.0 lacks these APIs.
+Historical implementation snapshot (2026-11-23): the manifest was 0.1.0;
+that PR made no tag, release, publication or sibling code change. The API is
+added in 0.2.0; published 0.1.0 lacks it. Current release preparation is separate
+from this before/after evidence; see [migration](MIGRATING-0.2.md).
 
 ## Constructor decision before tests/code
 
