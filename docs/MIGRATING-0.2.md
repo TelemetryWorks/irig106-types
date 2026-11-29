@@ -15,6 +15,13 @@ Use `"=0.2.0"` instead if the consumer follows an exact-pin policy. Update the
 consumer lockfile in its own reviewed PR; this repository changes no consumer.
 Do not change its features or add a core/TMATS dependency to name shared values.
 
+Keep the consumer graph coherent: types 0.1 and 0.2 can coexist in a Cargo graph,
+but their `Rtc` and other Rust type identities are distinct even when their APIs
+match. If an older core still re-exports types 0.1 values, those are not the
+0.2 values a direct dependency names. Follow the owner-ordered core/TMATS
+adoption, inspect `cargo tree -d`, and review the resolved types versions rather
+than treating a version bump as an implicit cross-version conversion.
+
 `Rtc`, `Ertc`, existing time words/enums, version mappings, signed/unsigned
 quantities and error signatures retain their 0.1.0 behavior. Edition 2024,
 MSRV 1.85, `no_std`/no `alloc`, default `std`, optional `serde`, and no required
